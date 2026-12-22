@@ -23,6 +23,10 @@ def main():
     # The gate is 1-900 UTF-8 characters; fail loudly here rather than
     # ship an entry the scorer would mark invalid.
     assert 1 <= len(RECIPE) <= 900, len(RECIPE)
+    # Every layer must be named, or the recipe reads as a checklist
+    # with a missing stage rather than a wearable blend.
+    for layer in ("Base:", "Heart:", "Top:", "Patch-test"):
+        assert layer in RECIPE, layer
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
